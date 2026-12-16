@@ -1,5 +1,5 @@
 {
-  "sub": "Handmade with love, sirf aapke liye ❤️",
+  "sub": "Handmade with love, crafted for your favourite memories",
   "logo": "logo.png",
   "cats": [
     {
@@ -13,8 +13,13 @@
       "img": "gift-hampers-cat.jpg"
     },
     {
+      "n": "Resin Art",
+      "d": "Hand-poured floral resin keepsakes, coasters and custom frames.",
+      "img": "resin-art-cat.jpg"
+    },
+    {
       "n": "Limited Editions",
-      "d": "Rare pieces, unlimited comedy! 😂 Only one available.",
+      "d": "Rare pieces, unlimited comedy! Only one available.",
       "img": "limited-editions-cat.jpg"
     }
   ],
@@ -25,7 +30,7 @@
       "c": "Miniature Frames",
       "p": 199,
       "m": 299,
-      "d": "Tiny handmade frame with your favourite photo. Perfect for desks and shelves.",
+      "d": "Tiny handmade frame with your favourite photo. Perfect for desks, bedside tables, and shelves.",
       "t": ["sale", "custom"],
       "r": 5,
       "rc": 1,
@@ -37,7 +42,7 @@
       "c": "Miniature Frames",
       "p": 249,
       "m": 349,
-      "d": "Miniature frame with a name of your choice in a custom design.",
+      "d": "Miniature frame with a name of your choice in a bespoke hand-lettered design.",
       "t": ["new", "custom"],
       "r": 4.8,
       "rc": 3,
@@ -49,8 +54,8 @@
       "c": "Miniature Frames",
       "p": 349,
       "m": 499,
-      "d": "A romantic keepsake for anniversaries and weddings.",
-      "t": ["sale"],
+      "d": "A romantic keepsake frame crafted for anniversaries, weddings, and special milestones.",
+      "t": ["sale", "custom"],
       "r": 5,
       "rc": 2,
       "img": "couple-miniature-frame.jpg"
@@ -61,8 +66,8 @@
       "c": "Gift Hampers",
       "p": 599,
       "m": 799,
-      "d": "Miniature frame plus small keepsakes in a pretty box.",
-      "t": ["new"],
+      "d": "Miniature frame plus curated small keepsakes packed in a ribbon-tied gift box.",
+      "t": ["new", "custom"],
       "r": 4.9,
       "rc": 5,
       "img": "mini-gift-hamper.jpg"
@@ -73,11 +78,23 @@
       "c": "Gift Hampers",
       "p": 799,
       "m": 999,
-      "d": "A complete birthday surprise with a personalised frame.",
+      "d": "A complete birthday surprise box featuring a personalised frame and handmade treats.",
       "t": ["custom"],
       "r": 5,
       "rc": 4,
       "img": "birthday-gift-hamper.jpg"
+    },
+    {
+      "id": 6,
+      "n": "Custom Resin Frame",
+      "c": "Resin Art",
+      "p": 449,
+      "m": 599,
+      "d": "Hand-poured glossy resin frame embedded with dried florals and gold flakes, customisable with your message.",
+      "t": ["custom"],
+      "r": 4.9,
+      "rc": 4,
+      "img": "custom-resin-frame.jpg"
     },
     {
       "id": 7,
@@ -85,11 +102,23 @@
       "c": "Resin Art",
       "p": 149,
       "m": 199,
-      "d": "Preserved flower resin keychain, light and durable.",
+      "d": "Preserved flower resin keychain—lightweight, glossy, and durable for everyday carry.",
       "t": ["new"],
       "r": 4.8,
       "rc": 8,
       "img": "flower-keychain.jpg"
+    },
+    {
+      "id": 9,
+      "n": "Resin Coaster Set",
+      "c": "Resin Art",
+      "p": 399,
+      "m": 499,
+      "d": "Set of handmade floral resin coasters with subtle gold leaf edging for coffee tables and gifting.",
+      "t": ["new"],
+      "r": 4.8,
+      "rc": 6,
+      "img": "resin-coaster-set.jpg"
     },
     {
       "id": 8,
@@ -98,7 +127,7 @@
       "p": 999,
       "m": 9999,
       "d": "One-piece exclusive collection! 😂 Rare specimen, unlimited drama, premium attitude and zero maintenance guarantee. One Piece Only — No Exchange, No Return, No Refund! 🤣",
-      "t": ["limited", "exclusive", "funny"],
+      "t": ["limited", "exclusive"],
       "r": 5,
       "rc": 1,
       "img": "kushal.jpg"

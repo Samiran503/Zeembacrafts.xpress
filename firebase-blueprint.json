@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "A product category shown on the ZEEMBA storefront.",
+      "type": "object",
+      "properties": {
+        "n": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "d": { "type": "string", "maxLength": 240 },
+        "img": { "type": "string", "maxLength": 500 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["n", "d", "img", "order", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A handmade product listed in the ZEEMBA catalog.",
+      "type": "object",
+      "properties": {
+        "pid": { "type": "number" },
+        "n": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "c": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "p": { "type": "number" },
+        "m": { "type": "number" },
+        "d": { "type": "string", "maxLength": 1000 },
+        "t": { "type": "array" },
+        "r": { "type": "number" },
+        "rc": { "type": "number" },
+        "img": { "type": "string", "maxLength": 500 },
+        "inStock": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pid", "n", "c", "p", "m", "d", "t", "r", "rc", "img", "inStock", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront configuration managed by admin.",
+      "type": "object",
+      "properties": {
+        "sub": { "type": "string", "maxLength": 200 },
+        "heroTitle": { "type": "string", "maxLength": 140 },
+        "whatsapp": { "type": "string", "minLength": 10, "maxLength": 20, "pattern": "^[0-9]+$" },
+        "freeShipAt": { "type": "number" },
+        "shipFee": { "type": "number" },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sub", "heroTitle", "whatsapp", "freeShipAt", "shipFee", "instagramUrl", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order recorded when placing a WhatsApp order.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 30, "pattern": "^[A-Z0-9-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "customerAddress": { "type": "string", "minLength": 4, "maxLength": 350 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shipping": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Crafting", "Packed", "Shipped", "Delivered", "Cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "customerName", "customerPhone", "customerAddress", "items", "subtotal", "shipping", "total", "status", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicitly authorized admin account record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable product categories, writable only by admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable product catalog, writable only by admin."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Publicly readable store settings (doc id: store), writable only by admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII; create-only by shoppers, readable/updatable/deletable only by admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role records; readable by owner or admin, writable only by existing admin."
+    }
+  }
+}

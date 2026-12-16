@@ -4,57 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ZEEMBA – Handmade Miniature Frames</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="description" content="Handmade miniature frames, gift hampers, and personalised keepsakes storefront.">
+  <meta property="og:title" content="ZEEMBA – Handmade Miniature Frames">
+  <meta property="og:description" content="Handmade miniature frames, gift hampers, and personalised keepsakes storefront.">
+  <meta property="og:type" content="website">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>(function(){try{var t=localStorage.getItem('zeemba_theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
 
   <header>
     <div class="hr">
-      <div id="logo" onclick="go('/')"></div>
-      <nav class="desktop-nav">
+      <div id="logo" onclick="go('/')" role="button" tabindex="0" aria-label="ZEEMBA Home"></div>
+      <nav class="desktop-nav" aria-label="Main navigation">
         <a class="nav-link" id="nl-home" onclick="go('/')">Home</a>
-        <a class="nav-link" id="nl-shop" onclick="go('/all')">Shop / Products</a>
+        <a class="nav-link" id="nl-shop" onclick="go('/all')">Shop</a>
         <a class="nav-link" id="nl-cats" onclick="go('/#categories')">Categories</a>
         <a class="nav-link" id="nl-about" onclick="go('/about')">About Us</a>
-        <a class="nav-link" href="https://wa.me/917896160761" target="_blank" rel="noopener">Contact Us</a>
+        <a class="nav-link" href="https://wa.me/917896160761" target="_blank" rel="noopener">Contact</a>
       </nav>
       <div class="hr-actions">
+        <button class="ic" id="themeBtn" onclick="toggleTheme()" aria-label="Switch theme" title="Switch Light / Dark mode"></button>
         <button class="ic cart-ic" onclick="openCart()" aria-label="Cart">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
           <span class="bdg" id="n">0</span>
         </button>
         <button class="ic mobile-menu-btn" onclick="openM()" aria-label="Menu">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
         </button>
       </div>
     </div>
-    <div class="sb"><input id="q" placeholder="Search products..." oninput="srch()"></div>
+    <div class="sb"><input id="q" type="search" placeholder="Search miniature frames, hampers, resin art..." oninput="srch()" aria-label="Search products"></div>
   </header>
 
   <main id="view"></main>
 
-  <div id="toast" class="toast"><span>✓ Added to cart</span></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"><span>Added to cart</span></div>
 
   <footer>
-    <b class="hd" style="color:var(--ink);letter-spacing:3px">ZEEMBA</b><br>
-    Handmade with love · WhatsApp +91 78961 60761
+    <div class="ft-inner">
+      <b class="hd ft-brand">ZEEMBA</b>
+      <p class="ft-copy">Little Things, Big Memories · Handmade in India · WhatsApp <span id="ftWa">+91 78961 60761</span> · <a class="ft-admin-link" onclick="go('/admin')">Admin</a></p>
+    </div>
   </footer>
 
-  <a class="fab" href="https://wa.me/917896160761" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <a class="fab" href="https://wa.me/917896160761" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
 
   <div class="ov" id="ov" onclick="closeAll()"></div>
-  <aside class="panel" id="menu"><div id="menuL"></div></aside>
-  <div class="panel" id="modal"></div>
-  <aside class="panel" id="drawer">
-    <div class="row" style="border:0"><h2 class="hd" style="margin:0">Your Cart</h2><button class="ab o" onclick="closeAll()">✕</button></div>
+  <aside class="panel" id="menu" aria-label="Mobile menu"><div id="menuL"></div></aside>
+  <div class="panel" id="modal" role="dialog" aria-modal="true"></div>
+  <aside class="panel" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="drawer-head">
+      <h2 class="hd" style="margin:0">Your Cart</h2>
+      <div class="drawer-head-actions">
+        <button class="clear-cart-btn" id="clearCartBtn" onclick="clearCart()" style="display:none">Clear</button>
+        <button class="ab o" onclick="closeAll()" aria-label="Close cart">✕</button>
+      </div>
+    </div>
+    <div class="ship-bar" id="shipBar"></div>
     <div id="items"></div>
-    <div class="row"><b>Total</b><b id="tot">₹0</b></div>
-    <input class="f" id="nm" placeholder="Your name">
-    <input class="f" id="ad" placeholder="Delivery address / city / pincode">
-    <a class="bn g" id="wa" href="#" target="_blank" rel="noopener">Place order on WhatsApp</a>
+    <div id="cartCheckout">
+      <div class="summary-rows">
+        <div class="row-sm"><span>Subtotal</span><span id="subTot" class="num">₹0</span></div>
+        <div class="row-sm"><span>Delivery</span><span id="shipCost" class="num">₹0</span></div>
+        <div class="row total-row"><b>Total</b><b id="tot" class="num">₹0</b></div>
+      </div>
+      <div class="checkout-fields">
+        <input class="f" id="nm" placeholder="Your full name *" autocomplete="name">
+        <input class="f" id="phn" type="tel" placeholder="WhatsApp / Phone number *" autocomplete="tel">
+        <textarea class="f" id="ad" rows="2" placeholder="Delivery address, city & pincode *"></textarea>
+        <p class="form-err" id="cartErr" role="alert"></p>
+        <a class="bn g" id="wa" href="#" target="_blank" rel="noopener" onclick="return checkCartOrder(event)">Place order on WhatsApp</a>
+      </div>
+    </div>
   </aside>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
